@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Ubuntu:wght@400;700&display=swap');
+
+/* Design global, polices, variable ect  */
+
+@theme {
+  /* On définit ton breakpoint desktop basé sur ta maquette Figma */
+  --breakpoint-desktop: 1512px;
+  --breakpoint-xs: 37.5rem;
+  --color-dark: #0F0D0F;    /* Presque noir */
+  --color-cream: #EEEDE7;   /* Fond ou texte clair */
+  --color-grey: #9D9B98;   /* Gris pour les textes secondaires */
+
+  /* Polices */
+  --font-ubuntu: "Ubuntu", sans-serif;
+  --font-open: "Open Sans", sans-serif;
+
+  /* Tailles Desktop */
+  --text-h1: 140px;
+  --text-h2-lg: 130px;
+  --text-h2: 40px;
+  --text-citation: 80px;
+  --text-body-lg: 22px;
+  --text-body: 18px;
+  --text-body-sm: 14px;
+  --text-nav: 20px;
+}
+
+@layer components {
+
+  /* H1 : Énorme sur desktop, mais réduit à 60px sur mobile pour ne pas casser */
+  .title-h1 { 
+    @apply !font-ubuntu !text-h1 ; 
+  }
+
+  /* H2 Bold : 130px -> 50px sur mobile */
+  .title-h2-bold { 
+    @apply !font-ubuntu !text-[50px] md:!text-h2-lg !font-bold; 
+  }
+
+  /* H2/H3 Regular : 40px -> 32px sur mobile */
+  .title-h2 { 
+    @apply !font-ubuntu !text-[32px] md:!text-h2; 
+  }
+
+  /* Citation : 80px -> 40px sur mobile */
+  .title-citation { 
+    @apply !font-ubuntu !text-[40px] md:!text-citation; 
+  }
+
+  /* Navigation : On réduit légèrement pour que le menu tienne sur une ligne */
+  .nav-link { 
+    @apply !font-open !text-[18px] md:text-nav !font-semibold; 
+  }
+
+  /* Corps de texte : 22px -> 18px (22px c'est très gros pour un petit écran) */
+  .body-text { 
+    @apply !font-open !text-[18px] md:text-body-lg !font-normal; 
+  }
+
+  /* Textes secondaires : On reste proche des tailles initiales */
+  .body-text-light { 
+    @apply !font-open !text-[16px] md:!text-body !font-light; 
+  }
+
+  .body-text-sm { 
+    @apply !font-open !text-[14px] md:!text-body-sm !font-light; 
+  }
+.main-container {
+  /* MOBILE FIRST */
+  /* Largeur totale, centré, et 10px de marge sur les côtés */
+  @apply w-full mx-auto px-[10px] md:px-[20px];
+  max-width: 1512px;
+}
+
+.grid-layout {
+  /* MOBILE */
+  /* 1 seule colonne et écart de 15px entre les blocs */
+  @apply grid grid-cols-1 gap-[15px] md:grid-cols-12 md:gap-[30px];
+}
+
+}
+
+@layer base {
+  /* Style par défaut du site (Fond et Texte) */
+  body {
+    @apply  !text-cream !font-open !text-[18px] md:!text-body-lg ;
+  }
+
+  /* H1 automatique : on remet les styles de title-h1 ici */
+  h1 { 
+    @apply !uppercase !font-ubuntu !text-[60px] md:!text-h1; 
+  }
+
+  /* H2 automatique : on remet les styles de title-h2 ici */
+  h2 { 
+    @apply !font-ubuntu !text-[32px] md:!text-h2 leading-tight; 
+  }
+
+  /* On nettoie les marges des paragraphes */
+  p {
+    @apply mb-4 last:mb-0;
+  }
+}
+
+/* background noir general + typo */
+body {
+  background-color: var(--color-dark) !important;
+}
+
+h1, h2, h3, h4, h5, h6, p, a {
+  color: var(--color-cream) !important;
+}
+
+.text-glow {
+  text-shadow:
+    0 0 111.89px rgba(238, 237, 231, 0.25),
+    0 0 63.94px  rgba(238, 237, 231, 0.35),
+    0 0 37.3px   rgba(238, 237, 231, 0.45),
+    0 0 18.65px  rgba(238, 237, 231, 0.55),
+    0 0 5.33px   rgba(238, 237, 231, 0.65),
+    0 0 2.66px   rgba(238, 237, 231, 0.75);
+}
+
+.menu-menu-1-container ul{
+
+    @apply md:flex md:flex-row xs:gap-12 lg:gap-24;
+}
+
