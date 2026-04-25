@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Page Projets
+ * Template Name: Projets
  */
 
 get_header(); ?>

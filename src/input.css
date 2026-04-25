@@ -87,16 +87,6 @@
     @apply  !text-cream !font-open !text-[18px] md:!text-body-lg ;
   }
 
-  /* H1 automatique : on remet les styles de title-h1 ici */
-  h1 { 
-    @apply !uppercase !font-ubuntu !text-[60px] md:!text-h1; 
-  }
-
-  /* H2 automatique : on remet les styles de title-h2 ici */
-  h2 { 
-    @apply !font-ubuntu !text-[32px] md:!text-h2 leading-tight; 
-  }
-
   /* On nettoie les marges des paragraphes */
   p {
     @apply mb-4 last:mb-0;
@@ -112,6 +102,11 @@ h1, h2, h3, h4, h5, h6, p, a {
   color: var(--color-cream) !important;
 }
 
+.menu-menu-1-container ul{
+
+    @apply md:flex md:flex-row xs:gap-12 lg:gap-24;
+}
+
 .text-glow {
   text-shadow:
     0 0 111.89px rgba(238, 237, 231, 0.25),
@@ -122,8 +117,45 @@ h1, h2, h3, h4, h5, h6, p, a {
     0 0 2.66px   rgba(238, 237, 231, 0.75);
 }
 
-.menu-menu-1-container ul{
+.btn-primary {
+  @apply inline-block border border-cream text-cream uppercase text-sm tracking-wide px-6 py-3 text-center;
+}
+.btn-primary:hover {
+  text-shadow:
+    0 0 111.89px rgba(238, 237, 231, 0.25),
+    0 0 63.94px  rgba(238, 237, 231, 0.35),
+    0 0 37.3px   rgba(238, 237, 231, 0.45),
+    0 0 18.65px  rgba(238, 237, 231, 0.55),
+    0 0 5.33px   rgba(238, 237, 231, 0.65),
+    0 0 2.66px   rgba(238, 237, 231, 0.75);
 
-    @apply md:flex md:flex-row xs:gap-12 lg:gap-24;
+  box-shadow:
+    0 0 20px rgba(238, 237, 231, 0.20),
+    0 0 40px rgba(238, 237, 231, 0.15),
+    0 0 60px rgba(238, 237, 231, 0.10);
+}
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-dark);
 }
 
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -170px;
+  left: -20%;
+  width: 140%;
+  height: 300px;
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(238, 237, 231, 0.65) 0%,
+    rgba(238, 237, 231, 0.35) 20%,
+    rgba(238, 237, 231, 0.18) 40%,
+    rgba(238, 237, 231, 0.08) 60%,
+    rgba(238, 237, 231, 0) 80%
+  );
+}

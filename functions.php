@@ -25,6 +25,7 @@ function louna_parron_portfolio_setup() {
 	register_nav_menus(
 		array(
 			'menu-1' => esc_html__( 'Primary', 'louna-parron-portfolio' ),
+			'menu-2' => esc_html__('Footer', 'louna-parron-portfolio'),
 		)
 	);
 
@@ -164,6 +165,23 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
 
+
+/**
+ * pour mes templates de blocs ACF, je les enregistre automatiquement à partir de leur block.json
+ */
+add_action('init', function () {
+  if (!function_exists('register_block_type')) return;
+
+  $blocks_dir = get_template_directory() . '/acf-blocks';
+
+  if (!is_dir($blocks_dir)) return;
+
+  foreach (glob($blocks_dir . '/*/block.json') as $block_json) {
+    register_block_type(dirname($block_json));
+  }
+});
+
+
 /**
  * Custom Post Type for Projects
  */
@@ -221,3 +239,32 @@ function creer_cpt_projets() {
 	register_post_type( 'projets', $args );
 }
 add_action( 'init', 'creer_cpt_projets' );
+
+function louna_enqueue_scripts() {
+    wp_enqueue_script(
+        'gsap',
+        'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
+        array(),
+        '3.12.5',
+        true
+    );
+
+    wp_enqueue_script(
+        'custom-marquee',
+        get_template_directory_uri() . '/js/main.js',
+        array('gsap'),
+        null,
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'louna_enqueue_scripts');
+
+if (function_exists('acf_add_options_page')) {
+    acf_add_options_page(array(
+        'page_title' => 'Options',
+        'menu_title' => 'Options',
+        'menu_slug'  => 'options',
+        'capability' => 'edit_posts',
+        'redirect'   => false,
+    ));
+}
