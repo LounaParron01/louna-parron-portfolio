@@ -11,7 +11,7 @@
 
 ?>
 
-<footer id="colophon" class="site-footer mt-16 bg-grey ">
+<footer id="colophon" class="site-footer mt-16 bg-grey md:mt-38">
 	<div class="site-info main-container">
 		<div
 			class="flex flex-col sm:flex-row justify-between items-center mt-18 mb-18 sm:mt-28 sm:mb-28 lg:mt-58 lg:mb-58">

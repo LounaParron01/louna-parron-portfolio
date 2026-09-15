@@ -268,3 +268,19 @@ if (function_exists('acf_add_options_page')) {
         'redirect'   => false,
     ));
 }
+
+function register_projets_taxonomy() {
+    register_taxonomy('type_projet', 'projets', [
+        'label' => 'Types de projet',
+        'hierarchical' => true,
+        'show_admin_column' => true,
+        'show_in_rest' => true,
+
+        // Pas besoin de pages archives publiques
+        'public' => false,
+        'show_ui' => true,
+        'show_admin_column' => true,
+        'rewrite' => false,
+    ]);
+}
+add_action('init', 'register_projets_taxonomy');

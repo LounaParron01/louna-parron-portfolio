@@ -32,13 +32,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-gsap.to(".box", {
-  duration: 1,
-  rotation: 360,
-  opacity: 1,
-  stagger: 0.1,
-  ease: "sine.out",
-  repeat: -1, // boucle infinie
-  repeatDelay: 1
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof gsap === 'undefined') return;
+
+  const boxes = document.querySelectorAll('.box');
+  if (!boxes.length) return;
+
+  gsap.to(".box", {
+    duration: 1,
+    rotation: 360,
+    opacity: 1,
+    stagger: 0.1,
+    ease: "sine.out",
+    repeat: -1,
+    repeatDelay: 1
+  });
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const projectItems = document.querySelectorAll('.projet-item');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+
+      filterButtons.forEach((btn) => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      projectItems.forEach((item) => {
+        if (filter === 'all' || item.classList.contains(filter)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
 });
 
