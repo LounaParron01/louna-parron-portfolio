@@ -14,6 +14,9 @@ get_header(); ?>
       $titre_part_1 = get_field('projets_h1_1');
       $titre_part_2 = get_field('projets_h1_2');
       ?>
+      <h1 class="sr-only">
+        <?php esc_html_e('Projets', 'louna-parron-portfolio'); ?>
+      </h1>
       <div class="hero__content md:max-w-[375px] lg:max-w-[475px]">
         <?php if ($h2): ?>
           <h2 class="font-normal text-2xl xl:text-[40px]">
@@ -33,35 +36,41 @@ get_header(); ?>
             $target = $bouton['target'] ? $bouton['target'] : '_self';
             ?>
             <a href="<?php echo esc_url($url); ?>" target="<?php echo esc_attr($target); ?>"
-              class="text-lg font-ubuntu inline-flex items-center gap-3 float-right mt-2 md:text-body lg:text-[20px]">
-              <?php echo esc_html($title); ?>
+              class="hero-cta text-lg font-ubuntu inline-flex items-center gap-3 float-right mt-2 md:text-body lg:text-[20px]">
+              <span class="hero-cta__label"><?php echo esc_html($title); ?></span>
               <img src="<?php echo get_template_directory_uri(); ?>/assets/images/arrow-bt.svg" alt="" class="w-4 h-4">
             </a>
           <?php endif; ?>
         </div>
       </div>
-      <div class="flex justify-center md:hidden"> <img
-          src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/projets-title.png'); ?>" alt="Projets">
-      </div>
-      <div class="hero__visual hidden md:block -mt-10">
-        <!-- ton SVG / visuel -->
-        <h1 class="!font-ubuntu font-normal !m-0 leading-[0.5]">
-          <span class="flex items-center md:text-[80px] xl:text-[170px]">
+      <div class="flex justify-center md:hidden" aria-hidden="true">
+    <img
+        src="<?php echo esc_url(get_theme_file_uri('/assets/images/projets-title.png')); ?>"
+        alt=""
+    >
+</div>
+
+<div class="hero__visual hidden md:block -mt-10" aria-hidden="true">
+    <div class="!font-ubuntu font-normal !m-0 leading-[0.5] text-cream">
+        <span class="flex items-center md:text-[80px] xl:text-[170px]">
             <?php if ($titre_part_1): ?>
-              <span>
-                <?php echo esc_html($titre_part_1); ?>
-              </span>
+                <span><?php echo esc_html($titre_part_1); ?></span>
             <?php endif; ?>
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/moon-projets.svg'); ?>" alt="O"
-              class="md:-ml-8 xl:-ml-14 md:w-[32%] xl:w-full">
+
+            <img
+                src="<?php echo esc_url(get_theme_file_uri('/assets/images/moon-projets.svg')); ?>"
+                alt=""
+                class="md:-ml-8 xl:-ml-14 md:w-[32%] xl:w-full"
+            >
+
             <?php if ($titre_part_2): ?>
-              <span class="md:text-[80px] xl:text-[170px] md:-ml-8 xl:-ml-14">
-                <?php echo esc_html($titre_part_2); ?>
-              </span>
+                <span class="md:text-[80px] xl:text-[170px] md:-ml-8 xl:-ml-14">
+                    <?php echo esc_html($titre_part_2); ?>
+                </span>
             <?php endif; ?>
-          </span>
-        </h1>
-      </div>
+        </span>
+    </div>
+</div>
     </div>
     <section class="relative left-1/2 right-1/2 w-screen -translate-x-1/2 overflow-hidden mt-12 mb-12 md:m-0 ">
       <div class="js-marquee overflow-hidden w-full">
@@ -106,7 +115,10 @@ get_header(); ?>
         </div>
       </div>
     </section>
-    <section class="projets-section">
+    <section class="projets-section" aria-labelledby="liste-projets-titre">
+      <h2 id="liste-projets-titre" class="sr-only">
+        <?php esc_html_e('Liste des projets', 'louna-parron-portfolio'); ?>
+      </h2>
       <?php
       $terms = get_terms([
         'taxonomy' => 'type_projet',
@@ -151,26 +163,29 @@ get_header(); ?>
             }
             ?>
             <article class="projet-item<?php echo esc_attr($project_classes); ?> w-full">
-              <a href="<?php the_permalink(); ?>">
+              <a href="<?php the_permalink(); ?>" class="projet-link block"
+                aria-labelledby="projet-titre-<?php the_ID(); ?>">
                 <?php if (has_post_thumbnail()): ?>
-                  <?php the_post_thumbnail(''); ?>
-                <?php endif; ?>
-                <h3 class="font-ubuntu text-[20px] md:text-[30px] font-light pt-1.5"><?php the_title(); ?></h2>
-                  <div class="mt-8 md:mt-0">
-                    <div class="w-full h-[1px] bg-cream"></div>
-                    <?php if ($bouton):
-                      $url = $bouton['url'];
-                      $title = $bouton['title'];
-                      $target = $bouton['target'] ? $bouton['target'] : '_self';
-                      ?>
-                      <a href="<?php the_permalink(); ?>"
-                        class="text-lgfont-ubuntu inline-flex items-center gap-3 float-right mt-2 md:text-body lg:text-[20px]">
-                        Voir plus
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/arrow-bt.svg" alt=""
-                          class="w-4 h-4">
-                      </a>
-                    <?php endif; ?>
+                  <div class="projet-image overflow-hidden">
+                    <?php the_post_thumbnail('post-thumbnail', ['class' => 'block w-full h-auto']); ?>
                   </div>
+                <?php endif; ?>
+
+                <h3 id="projet-titre-<?php the_ID(); ?>" class="font-ubuntu text-[20px] md:text-[30px] font-light pt-1.5">
+                  <?php the_title(); ?>
+                </h3>
+
+                <div class="mt-8 md:mt-0">
+                  <div class="w-full h-px bg-cream"></div>
+                  <div class="flex justify-end">
+                    <span
+                      class="hero-cta text-lg font-ubuntu inline-flex items-center gap-3 mt-2 md:text-body lg:text-[20px]">
+                      <span class="hero-cta__label">Voir plus</span>
+                      <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/arrow-bt.svg'); ?>" alt=""
+                        class="w-4 h-4">
+                    </span>
+                  </div>
+                </div>
               </a>
             </article>
 

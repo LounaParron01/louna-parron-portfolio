@@ -33,12 +33,10 @@
 			href="#primary"><?php esc_html_e('Skip to content', 'louna-parron-portfolio'); ?>
 		</a>
 		<header id="masthead" class="site-header main-container">
-			<div class="flex flex-col xs:flex-row xs:justify-between">
+			<div class="flex flex-col xs:flex-row xs:justify-between header-menu-row">
 				<div class="site-branding">
 					<?php
 					the_custom_logo();
-
-					// Si on est sur la page d'accueil
 					if (is_front_page() && is_home()):
 						?>
 						<h1 class="site-title">
@@ -61,7 +59,6 @@
 						</p>
 						<?php
 					endif;
-					// Description du site
 					$louna_parron_portfolio_description = get_bloginfo('description', 'display');
 					if ($louna_parron_portfolio_description || is_customize_preview()):
 						?>
@@ -69,19 +66,23 @@
 							<?php echo esc_html($louna_parron_portfolio_description); ?>
 						</p>
 					<?php endif; ?>
-				</div><!-- .site-branding -->
-				<nav id="site-navigation" class="main-navigation w-full xs:!w-fit -mt-[55px] xs:mt-0">
-					<button class="menu-toggle !ml-auto" aria-controls="primary-menu"
-						aria-expanded="false"><?php esc_html_e('Primary Menu', 'louna-parron-portfolio'); ?></button>
+				</div>
+				<nav id="site-navigation" class="main-navigation xs:!w-fit">
+					<button type="button" class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"
+						aria-label="Menu principal">
+						<svg class="mobile-menu-icon" width="26" height="26" viewBox="0 0 26 26" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"
+							focusable="false">
+							<path d="M4 9h18" />
+							<path d="M4 17h18" />
+						</svg>
+					</button>
 					<?php
-					wp_nav_menu(
-						array(
-							'theme_location' => 'menu-1',
-							'menu_id' => 'primary-menu',
-							'menu_class' => 'mt-4 xs:mt-0',
-
-						)
-					);
+					wp_nav_menu([
+						'theme_location' => 'menu-1',
+						'menu_id' => 'primary-menu',
+						'menu_class' => 'xs:mt-0',
+					]);
 					?>
 				</nav>
 			</div>

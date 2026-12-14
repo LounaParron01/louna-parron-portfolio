@@ -1,92 +1,174 @@
 <?php
 /**
- * The template for displaying the footer
- *
- * Contains the closing of the #content div and all content after.
- *
- * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
+ * Footer du site.
  *
  * @package louna-parron-portfolio
  */
 
+$footer_cta = get_field('footer_cta', 'option');
+
+$footer_cta_url = is_array($footer_cta)
+	? ($footer_cta['url'] ?? '')
+	: '';
+
+$footer_cta_title = is_array($footer_cta)
+	? ($footer_cta['title'] ?? '')
+	: '';
+
+$footer_cta_target = is_array($footer_cta)
+	? (!empty($footer_cta['target']) ? $footer_cta['target'] : '_self')
+	: '_self';
+
+$theme_uri = get_template_directory_uri();
 ?>
 
-<footer id="colophon" class="site-footer mt-16 bg-grey md:mt-38">
-	<div class="site-info main-container">
-		<div
-			class="flex flex-col sm:flex-row justify-between items-center mt-18 mb-18 sm:mt-28 sm:mb-28 lg:mt-58 lg:mb-58">
-			<nav id="" class="">
-				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'menu-1',
-						'menu_id' => 'primary-menu',
-						'menu_class' => '!flex !flex-col sm:!items-start !items-center !gap-[40px] !m-0 !list-none [&>li>a]:text-open [&>li>a]:text-[22px] md:[&>li>a]:text-[30px]',
-					)
-				);
-				?>
-			</nav>
-			<div class="w-fit mt-8 sm:m-0">
-				<div class="h-[1px] bg-cream"></div>
-				<?php
-				$bouton = get_field('footer_cta', 'option');
-				if ($bouton):
-					$url = $bouton['url'];
-					$title = $bouton['title'];
-					$target = $bouton['target'] ? $bouton['target'] : '_self';
-					?>
-					<a href="<?php echo esc_url($url); ?>" target="<?php echo esc_attr($target); ?>"
-						class="font-ubuntu inline-flex items-center gap-3 float-right mt-2 text-[25px] md:text-[40px] lg:text-[80px]">
+<footer id="colophon" class="site-footer mt-26">
+	<div class="footer-reveal">
+		<div class="site-info main-container">
 
-						<?php echo esc_html($title); ?>
+			<!-- Menu principal et appel à l’action -->
+			<div class="footer-main flex flex-col items-center justify-between gap-10 py-18 sm:flex-row sm:pt-18 sm:pb-12 lg:pt-24 lg:pb-16">
 
-						<img src="<?php echo get_template_directory_uri(); ?>/assets/images/arrow-bt.svg" alt=""
-							class="w-5 h-5 md:w-7 md:h-7 lg:w-14 lg:h-14">
-
-					</a>
-				<?php endif; ?>
-			</div>
-		</div>
-		<?php if (have_rows('footer_reseaux', 'option')): ?>
-			<div class="flex justify-center md:justify-end gap-6">
-				<?php while (have_rows('footer_reseaux', 'option')):
-					the_row(); ?>
-					<?php
-					$logo = get_sub_field('footer_logos');
-					if ($logo):
+				<?php if (has_nav_menu('menu-1')) : ?>
+					<nav aria-label="Navigation du pied de page">
+						<?php
+						wp_nav_menu(
+							array(
+								'theme_location' => 'menu-1',
+								'menu_id'        => 'footer-primary-menu',
+								'container'      => false,
+								'fallback_cb'    => false,
+								'menu_class'     => '!m-0 !flex !list-none !flex-col !items-center !gap-[40px] sm:!items-start [&>li>a]:font-open [&>li>a]:text-[22px] md:[&>li>a]:text-[30px]',
+							)
+						);
 						?>
-						<img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt']); ?>" class="w-fit">
-					<?php endif; ?>
+					</nav>
+				<?php endif; ?>
 
-				<?php endwhile; ?>
+				<?php if ($footer_cta_url && $footer_cta_title) : ?>
+					<div class="w-fit max-w-full">
+						<a
+							href="<?php echo esc_url($footer_cta_url); ?>"
+							target="<?php echo esc_attr($footer_cta_target); ?>"
+							<?php if ($footer_cta_target === '_blank') : ?>
+								rel="noopener noreferrer"
+							<?php endif; ?>
+							class="footer-cta hero-cta inline-flex items-center gap-3 border-t border-cream pt-2 font-ubuntu text-[25px] md:text-[40px] lg:text-[80px]"
+						>
+							<span class="hero-cta__label">
+								<?php echo esc_html($footer_cta_title); ?>
+							</span>
+
+							<img
+								src="<?php echo esc_url($theme_uri . '/assets/images/arrow-bt.svg'); ?>"
+								alt=""
+								aria-hidden="true"
+								class="h-5 w-5 shrink-0 md:h-7 md:w-7 lg:h-14 lg:w-14"
+							>
+						</a>
+					</div>
+				<?php endif; ?>
+
 			</div>
-		<?php endif; ?>
-		<div class="h-[1px] bg-cream mt-5 mb-5"></div>
-		<div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-			<p class="site-title">
-							<a class="flex items-center font-open text-lg font-light text-cream"
-								href="<?php echo esc_url(home_url('/')); ?>" rel="footer">
-								<img src="<?php echo get_template_directory_uri(); ?>/assets/images/logo-nav-lp.svg"
-									alt="Louns Parron" />
-								Louna Parron  <?php echo date('Y'); ?>
-							</a>
-						</p>
-			<nav class="footer-nav">
-				<?php
-				wp_nav_menu(array(
-					'theme_location' => 'menu-2',
-					'menu_class' => '!list-none flex gap-8 !m-0 font-open text-lg font-light',
-					'container' => false,
-				));
-				?>
-			</nav>
-		</div>
-	</div><!-- .site-info -->
+
+			<!-- Réseaux sociaux -->
+<?php if (have_rows('footer_reseaux', 'option')) : ?>
+    <div class="flex flex-wrap items-center justify-center gap-6 md:justify-end">
+
+        <?php while (have_rows('footer_reseaux', 'option')) : the_row(); ?>
+            <?php
+            $logo = get_sub_field('footer_logos');
+            $link = get_sub_field('footer_lien');
+
+            $logo_url = '';
+            $logo_alt = '';
+
+            if (is_array($logo)) {
+                $logo_url = $logo['url'] ?? '';
+                $logo_alt = $logo['alt'] ?? '';
+            } elseif (is_numeric($logo)) {
+                $logo_url = wp_get_attachment_url((int) $logo);
+                $logo_alt = get_post_meta((int) $logo, '_wp_attachment_image_alt', true);
+            } elseif (is_string($logo)) {
+                $logo_url = $logo;
+            }
+
+            $link_url = is_array($link) ? ($link['url'] ?? '') : $link;
+            $link_title = is_array($link) ? trim($link['title'] ?? '') : '';
+            $opens_new_tab = is_array($link) && ($link['target'] ?? '') === '_blank';
+
+            if (!$logo_url || !$link_url) {
+                continue;
+            }
+
+            $label = $link_title ?: ($logo_alt ?: 'Réseau social');
+            ?>
+
+            <a
+                class="footer-social-link"
+                href="<?php echo esc_url($link_url); ?>"
+                <?php if ($opens_new_tab) : ?>
+                    target="_blank" rel="noopener noreferrer"
+                <?php endif; ?>
+            >
+                <img
+                    src="<?php echo esc_url($logo_url); ?>"
+                    alt="<?php echo esc_attr($label); ?>"
+                    class="h-auto w-auto max-w-full"
+                >
+            </a>
+        <?php endwhile; ?>
+
+    </div>
+<?php endif; ?>
+
+			<!-- Bas du footer -->
+			<div class="mt-5 flex flex-col-reverse gap-6 border-t border-cream py-5 sm:flex-row sm:items-center sm:justify-between">
+
+				<p class="site-title !m-0">
+					<a
+						href="<?php echo esc_url(home_url('/')); ?>"
+						rel="home"
+						class="flex items-center gap-2 font-open text-lg font-light text-cream"
+					>
+						<img
+							src="<?php echo esc_url($theme_uri . '/assets/images/logo-nav-lp.svg'); ?>"
+							alt=""
+							aria-hidden="true"
+						>
+
+						<span>
+							Louna Parron &copy; <?php echo esc_html(wp_date('Y')); ?>
+						</span>
+					</a>
+				</p>
+
+				<?php if (has_nav_menu('menu-2')) : ?>
+					<nav class="footer-nav" aria-label="Informations légales">
+						<?php
+						wp_nav_menu(
+							array(
+								'theme_location' => 'menu-2',
+								'menu_id'        => 'footer-legal-menu',
+								'container'      => false,
+								'fallback_cb'    => false,
+								'menu_class'     => '!m-0 flex !list-none flex-wrap gap-x-8 gap-y-3 font-open text-lg font-light',
+							)
+						);
+						?>
+					</nav>
+				<?php endif; ?>
+
+			</div>
+
+		</div><!-- .site-info -->
+	</div><!-- .footer-reveal -->
+
 </footer><!-- #colophon -->
+
 </div><!-- #page -->
 
 <?php wp_footer(); ?>
 
 </body>
-
 </html>

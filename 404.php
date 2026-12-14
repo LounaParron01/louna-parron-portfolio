@@ -1,8 +1,6 @@
 <?php
 /**
- * The template for displaying 404 pages (not found)
- *
- * @link https://codex.wordpress.org/Creating_an_Error_404_Page
+ * Template de la page 404.
  *
  * @package louna-parron-portfolio
  */
@@ -10,51 +8,54 @@
 get_header();
 ?>
 
-	<main id="primary" class="site-main">
+<main id="primary" class="main-container js-site-main" data-no-footer-curtain>
+    <section
+        class="mx-auto flex min-h-[65svh] max-w-3xl flex-col items-center justify-center py-16 text-center md:py-24"
+        aria-labelledby="error-title"
+    >
+        <div
+            class="mb-6 flex items-center justify-center gap-1 font-ubuntu text-cream sm:gap-3"
+            aria-hidden="true"
+        >
+            <span class="text-[clamp(4rem,13vw,9rem)] leading-none">4</span>
 
-		<section class="error-404 not-found">
-			<header class="page-header">
-				<h1 class="page-title"><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'louna-parron-portfolio' ); ?></h1>
-			</header><!-- .page-header -->
+            <img
+                src="<?php echo esc_url(get_theme_file_uri('/assets/images/contact-moon.svg')); ?>"
+                alt=""
+                class="w-[clamp(5rem,15vw,11rem)]"
+            >
 
-			<div class="page-content">
-				<p><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'louna-parron-portfolio' ); ?></p>
+            <span class="text-[clamp(4rem,13vw,9rem)] leading-none">4</span>
+        </div>
 
-					<?php
-					get_search_form();
+        <h1 id="error-title" class="!m-0 !font-ubuntu !text-3xl md:!text-5xl">
+            <?php esc_html_e('Page introuvable', 'louna-parron-portfolio'); ?>
+        </h1>
 
-					the_widget( 'WP_Widget_Recent_Posts' );
-					?>
+        <p class="mt-4 max-w-md font-open text-base !text-grey md:text-lg">
+            <?php esc_html_e('Cette page a peut-être été déplacée ou supprimée.', 'louna-parron-portfolio'); ?>
+        </p>
 
-					<div class="widget widget_categories">
-						<h2 class="widget-title"><?php esc_html_e( 'Most Used Categories', 'louna-parron-portfolio' ); ?></h2>
-						<ul>
-							<?php
-							wp_list_categories(
-								array(
-									'orderby'    => 'count',
-									'order'      => 'DESC',
-									'show_count' => 1,
-									'title_li'   => '',
-									'number'     => 10,
-								)
-							);
-							?>
-						</ul>
-					</div><!-- .widget -->
+        <div class="mt-6 flex flex-col items-center gap-5 sm:flex-row">
+            <a class="btn-primary" href="<?php echo esc_url(home_url('/')); ?>">
+                <?php esc_html_e('Retour à l’accueil', 'louna-parron-portfolio'); ?>
+            </a>
 
-					<?php
-					/* translators: %1$s: smiley */
-					$louna_parron_portfolio_archive_content = '<p>' . sprintf( esc_html__( 'Try looking in the monthly archives. %1$s', 'louna-parron-portfolio' ), convert_smilies( ':)' ) ) . '</p>';
-					the_widget( 'WP_Widget_Archives', 'dropdown=1', "after_title=</h2>$louna_parron_portfolio_archive_content" );
+            <a
+                class="hero-cta inline-flex items-center gap-2"
+                href="<?php echo esc_url(home_url('/projets/')); ?>"
+            >
+                <span class="hero-cta__label">
+                    <?php esc_html_e('Voir les projets', 'louna-parron-portfolio'); ?>
+                </span>
+                <img
+                    src="<?php echo esc_url(get_theme_file_uri('/assets/images/arrow-bt.svg')); ?>"
+                    alt=""
+                    class="h-4 w-4"
+                >
+            </a>
+        </div>
+    </section>
+</main>
 
-					the_widget( 'WP_Widget_Tag_Cloud' );
-					?>
-
-			</div><!-- .page-content -->
-		</section><!-- .error-404 -->
-
-	</main><!-- #main -->
-
-<?php
-get_footer();
+<?php get_footer(); ?>
